@@ -1,4 +1,4 @@
-#import "../src/lib.typ": closed, open, tableau
+#import "@preview/ramus:0.0.1": closed, open, tableau
 
 #let basic = tableau[
   - $p or q \ not p$
