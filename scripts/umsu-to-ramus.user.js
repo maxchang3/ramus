@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         umsu.de/trees <-> ramus (Typst)
 // @namespace    https://github.com/maxchang3/ramus
-// @version      0.0.1
+// @version      0.0.2
 // @description  Copy semantic tableaux from umsu.de/trees as ramus Typst code and paste Typst formulas into umsu.de/trees.
 // @match        https://www.umsu.de/trees/*
 // @match        https://umsu.de/trees/*
@@ -48,8 +48,7 @@
       .replace(/\s*∨\s*/g, " or ")
       .replace(/\s*↔\s*/g, " <-> ")
       .replace(/\s*→\s*/g, " -> ")
-      .replace(/\s*≠\s*/g, " != ")
-      .replace(/\s*=\s*/g, " = ")
+      .replace(/\s*(≠|!=|=)\s*/g, (_, op) => op === "=" ? " = " : " != ")
       .replace(/⊥/g, "bot")
       .replace(/⊤/g, "top");
     return s
@@ -121,6 +120,10 @@
 
   function typstToUmsu(src) {
     let s = String(src).trim();
+    // Expanding strict implication requires knowing both operands' scope.
+    if (/\bstrictif\b|⥽/.test(s)) {
+      throw new Error("Strict implication is not supported. Write it explicitly, e.g. square (p -> q).");
+    }
     // Strip surrounding Typst math delimiters.
     s = s.replace(/^\$+|\$+$/g, "").trim();
     // Treat Typst math line breaks `\` and newlines as premise separators `,`.
@@ -134,7 +137,7 @@
     s = s.replace(/\b(quad|wide|thin|med|thick)\b/g, " ");
     // Operators and symbols.
     s = s.replace(/<->|<=>|\b(arrow\.l\.r|iff)\b/g, " ↔ ");
-    s = s.replace(/->|=>|\b(arrow\.r|implies|strictif)\b/g, " → ");
+    s = s.replace(/->|=>|\b(arrow\.r|implies)\b/g, " → ");
     s = s.replace(/!=|\beq\.not\b/g, " ≠ ");
     s = s.replace(/\b(not|lnot|neg|oldneg)\b|~/g, "¬");
     s = s.replace(/\b(and|land)\b/g, " ∧ ");
@@ -240,7 +243,12 @@
         raw = window.prompt("Paste Typst formula:") || "";
       }
       if (!raw.trim()) return;
-      field.value = typstToUmsu(raw);
+      try {
+        field.value = typstToUmsu(raw);
+      } catch (error) {
+        window.alert(error.message);
+        return;
+      }
       if (typeof window.updateInput === "function") {
         window.updateInput();
       } else {

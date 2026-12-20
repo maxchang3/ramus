@@ -25,7 +25,10 @@ jobs:
         with:
           tytanic-version: 0.4.1
 
-      - name: Run tests
+      - name: Run userscript tests
+        run: node --test tests/userscript.test.mjs
+
+      - name: Run Typst tests
         run: tt run --warnings promote
 
       - name: Upload test diffs on failure
