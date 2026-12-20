@@ -81,6 +81,10 @@ Customize with `tableau(...)` or `tableau.with(...)`:
 | `open` | `sym.circle.small` | Symbol or content rendered for open branches |
 | `closed` | `sym.times` | Symbol or content rendered for closed branches |
 
+## Tree Proof Generator
+
+Install the [Greasy Fork userscript](https://greasyfork.org/en/scripts/612005) to copy proofs from [umsu.de/trees](https://www.umsu.de/trees/) directly as `ramus` code and paste Typst formulas into the generator.
+
 ## Development
 
 This package is maintained using:
