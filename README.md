@@ -18,13 +18,11 @@ Typeset semantic tableaux (truth trees, tree proofs) in Typst with nested lists.
   <img src="assets/basic.svg" alt="The p branch closes and the q branch stays open.">
 </p>
 
-Each bullet starts a node. Separate steps with `\` or separate equations; mark
-branches with `open` / `closed` in math or `#open` / `#closed` in markup.
+Each bullet starts a node. Separate steps with `\` or separate equations; mark branches with `open` / `closed` in math or `#open` / `#closed` in markup.
 
 ## Line numbers and worlds
 
-Give each formula a number to show the order of expansion. In this tableau for
-axiom K, `(v)` names a world and `(4,6)` cites lines 4 and 6.
+Give each formula a number to show the order of expansion. In this tableau for axiom K, `(v)` names a world and `(4,6)` cites lines 4 and 6.
 
 ```typst
 #import "@preview/ramus:0.0.1": tableau, closed
@@ -48,8 +46,7 @@ axiom K, `(v)` names a world and `(4,6)` cites lines 4 and 6.
   <img src="assets/modal.svg" alt="Tableau for axiom K with worlds w and v. Both branches close.">
 </p>
 
-For math worlds like subscripts, write `($w_1$)` after the formula, or import
-`world` inside math as `$p world(w_1)$` (or `$p world(1)$`).
+For math worlds like subscripts, write `($w_1$)` after the formula, or import `world` inside math as `$p world(w_1)$` (or `$p world(1)$`).
 
 ## Named references
 
