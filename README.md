@@ -1,6 +1,6 @@
 # ramus
 
-Typeset semantic tableaux (truth trees, tree proofs) in Typst with nested lists.
+Typeset semantic tableaux (truth trees, tree proofs) in Typst with nested lists. Powered by tdtr.
 
 ## Quick Start
 
@@ -95,4 +95,4 @@ This package is maintained using:
 
 ## License
 
-[MIT](LICENSE). Powered by [tdtr](https://typst.app/universe/package/tdtr/).
+[MIT](LICENSE).
