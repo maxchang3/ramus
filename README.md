@@ -87,8 +87,6 @@ Customize with `tableau(...)` or `tableau.with(...)`:
 
 A userscript is available to copy proofs from [umsu.de/trees](https://www.umsu.de/trees/) directly as `ramus` code and paste Typst formulas into the generator. Install it via [Greasy Fork](https://greasyfork.org/en/scripts/612005) or [GitHub](https://github.com/maxchang3/ramus/blob/v0.0.1/scripts/umsu-to-ramus.user.js).
 
-When pasting a Typst formula, expand strict implication explicitly, for example `square (p -> q)`. The script rejects `strictif` and `⥽` to avoid changing their meaning.
-
 ## Development
 
 This package is maintained using:

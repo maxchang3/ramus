@@ -58,11 +58,34 @@ test("paste keeps ordinary implication and inequality", async () => {
   assert.deepEqual(ui.alerts, []);
 });
 
-test("paste refuses strict implication without changing the input", async () => {
-  for (const input of ["$p strictif q$", "p ⥽ (q or r)"]) {
+test("paste expands strict implication within its operands' scope", async () => {
+  const ui = page();
+  for (const [input, expected] of [
+    ["$p strictif q$", "□(p → q)"],
+    ["p⥽(q or r)", "□(p → (q ∨ r))"],
+    ["(p and q) strictif r", "□((p ∧ q) → r)"],
+    ["not (p strictif q)", "¬□(p → q)"],
+    ["not p strictif diamond q", "□(¬p → ◇q)"],
+    ["p strictif (q strictif r)", "□(p → □(q → r))"],
+    ["(p strictif q) strictif r", "□(□(p → q) → r)"],
+    ["p strictif q ⥽ r", "□(p → □(q → r))"],
+    ["p -> q strictif r", "p → □(q → r)"],
+    ["p and q strictif r or s <-> t", "□(p ∧ q → r ∨ s) ↔ t"],
+    ["p strictif q, p |= q", "□(p → q), p |= q"],
+    ["p \\ q turnstile() r strictif s", "p, q |= □(r → s)"],
+    ["forall x (R(x,y) strictif Q x)", "∀x □(R(x, y) → Q x)"],
+  ]) {
+    await ui.paste(input);
+    assert.equal(ui.field.value, expected, input);
+  }
+  assert.deepEqual(ui.alerts, []);
+});
+
+test("incomplete strict implications leave the input unchanged", async () => {
+  for (const input of ["p strictif", "⥽ q", "p ⥽ (q or r", "p ⥽ q)", "p ⥽ ⥽ q", "p ⥽ |= q"]) {
     const ui = page();
     await ui.paste(input);
     assert.equal(ui.field.value, "original");
-    assert.match(ui.alerts[0], /Strict implication/);
+    assert.match(ui.alerts[0], /operand|parenthesis/);
   }
 });

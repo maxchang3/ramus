@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         umsu.de/trees <-> ramus (Typst)
 // @namespace    https://github.com/maxchang3/ramus
-// @version      0.0.2
+// @version      0.0.3
 // @description  Copy semantic tableaux from umsu.de/trees as ramus Typst code and paste Typst formulas into umsu.de/trees.
 // @match        https://www.umsu.de/trees/*
 // @match        https://umsu.de/trees/*
@@ -118,12 +118,50 @@
     ].join("\n");
   }
 
+  // Match the generator's precedence and right association. Premise boundaries
+  // bind more loosely than any connective, so a box never spans two premises.
+  function expandStrictImplication(input) {
+    const precedence = new Map([
+      ["|=", 0], [",", 1], ["↔", 2], ["→", 3], ["⥽", 3], ["∨", 4], ["∧", 5],
+    ]);
+    const tokens = input.split(/(\|=|[(),↔→⥽∨∧])/).filter(token => token.trim());
+    let i = 0;
+
+    function expression(min = 0) {
+      // Keep predicates, quantifiers, and unary operators in their original notation.
+      let text = "";
+      while (i < tokens.length && tokens[i] !== ")" && !precedence.has(tokens[i])) {
+        const token = tokens[i++];
+        if (token !== "(") {
+          text += token;
+          continue;
+        }
+        const inner = expression();
+        if (tokens[i++] !== ")") throw new Error("Missing closing parenthesis.");
+        // A freshly expanded □(…) already groups the whole subformula.
+        text += inner.boxed ? inner.text : `(${inner.text})`;
+      }
+      text = text.trim();
+      if (!text || /[¬□◇∀∃]$/.test(text)) throw new Error("Missing operand in formula.");
+
+      let boxed = false;
+      while (precedence.get(tokens[i]) >= min) {
+        const op = tokens[i++];
+        const right = expression(precedence.get(op));
+        boxed = op === "⥽";
+        if (boxed) text = `□(${text} → ${right.text})`;
+        else text += (op === "," ? ", " : ` ${op} `) + right.text;
+      }
+      return { text, boxed };
+    }
+
+    const result = expression();
+    if (i !== tokens.length) throw new Error("Unexpected closing parenthesis.");
+    return result.text;
+  }
+
   function typstToUmsu(src) {
     let s = String(src).trim();
-    // Expanding strict implication requires knowing both operands' scope.
-    if (/\bstrictif\b|⥽/.test(s)) {
-      throw new Error("Strict implication is not supported. Write it explicitly, e.g. square (p -> q).");
-    }
     // Strip surrounding Typst math delimiters.
     s = s.replace(/^\$+|\$+$/g, "").trim();
     // Treat Typst math line breaks `\` and newlines as premise separators `,`.
@@ -138,6 +176,7 @@
     // Operators and symbols.
     s = s.replace(/<->|<=>|\b(arrow\.l\.r|iff)\b/g, " ↔ ");
     s = s.replace(/->|=>|\b(arrow\.r|implies)\b/g, " → ");
+    s = s.replace(/\bstrictif\b/g, "⥽");
     s = s.replace(/!=|\beq\.not\b/g, " ≠ ");
     s = s.replace(/\b(not|lnot|neg|oldneg)\b|~/g, "¬");
     s = s.replace(/\b(and|land)\b/g, " ∧ ");
@@ -158,7 +197,7 @@
       .replace(/^,\s*|\s*,$/g, "")
       .replace(/\s{2,}/g, " ")
       .trim();
-    return s;
+    return s.includes("⥽") ? expandStrictImplication(s) : s;
   }
 
   async function copyText(text) {
