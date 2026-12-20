@@ -1,4 +1,4 @@
-#import "../src/lib.typ": tableau, world, open, closed
+#import "/src/lib.typ": tableau, world, open, closed
 #set page(width: auto, height: auto, margin: 10pt)
 
 // 1. Unnumbered multi-line formulas with math marks
@@ -8,6 +8,8 @@
     - $ q \ open $
 ]
 
+#pagebreak()
+
 // 2. Numbered formulas with labels, @refs, and comma-separated refs
 #tableau[
   - 1. $p or q$ <disj>
@@ -15,6 +17,8 @@
     - 3. $p$ <pos> @disj #closed @neg, @pos
     - 4. $q$ @disj #open
 ]
+
+#pagebreak()
 
 // 3. World syntax variants and adjacent bracket annotations
 #tableau[
@@ -26,6 +30,8 @@
     6. $s world(w_2)$ (4)
     7. $t$ (2)($w_1$) #open
 ]
+
+#pagebreak()
 
 // 4. Custom layout, dark-theme text.fill inheritance, and custom branch markers
 #box(fill: rgb("#111111"), inset: 8pt)[
