@@ -1,0 +1,2 @@
+scripts/** -linguist-detectable
+tests/userscript.test.mjs -linguist-detectable
