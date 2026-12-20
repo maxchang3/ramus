@@ -9,4 +9,4 @@ description = "Typeset semantic tableaux (truth trees) with nested lists."
 keywords = ["logic", "semantic-tableaux", "analytic-tableaux", "truth-tree", "tree-proof", "proof-tree", "tableau", "modal-logic"]
 categories = ["visualization"]
 disciplines = ["mathematics", "philosophy", "computer-science"]
-exclude = ["examples/**", "scripts/**", "tests/**"]
+exclude = [".github/**", "examples/**", "scripts/**", "tests/**"]
