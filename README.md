@@ -83,7 +83,7 @@ Customize with `tableau(...)` or `tableau.with(...)`:
 
 ## Tree Proof Generator
 
-Install the [Greasy Fork userscript](https://greasyfork.org/en/scripts/612005) to copy proofs from [umsu.de/trees](https://www.umsu.de/trees/) directly as `ramus` code and paste Typst formulas into the generator.
+A userscript is available to copy proofs from [umsu.de/trees](https://www.umsu.de/trees/) directly as `ramus` code and paste Typst formulas into the generator. Install it via [Greasy Fork](https://greasyfork.org/en/scripts/612005) or [GitHub](https://github.com/maxchang3/ramus/blob/main/scripts/umsu-to-ramus.user.js).
 
 ## Development
 
