@@ -1,4 +1,4 @@
-#import "trees.typ": basic, numbered, modal
+#import "trees.typ": basic, modal, numbered
 #set page(width: 180mm, height: auto, margin: 15mm)
 
 = ramus 0.0.1
