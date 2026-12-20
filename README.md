@@ -18,7 +18,9 @@ Typeset semantic tableaux (truth trees, tree proofs) in Typst with nested lists.
   <img src="assets/basic.svg" alt="The p branch closes and the q branch stays open.">
 </p>
 
-Each bullet starts a node. Separate steps with `\` or separate equations; mark branches with `open` / `closed` in math or `#open` / `#closed` in markup.
+Start with one root bullet. Write all formulas for a node before its chil bullets. Separate steps with a math line break or separate equations.
+
+A leaf can end with one marker, either `open` or `closed` in math, or `#open` or `#closed` in markup. A closure can cite the lines that contradict each other.
 
 ## Line numbers and worlds
 
@@ -67,7 +69,7 @@ Use labels to keep references in sync when you renumber a proof.
   <img src="assets/numbered.svg" alt="A numbered tree with a closure justified by lines 2 and 3.">
 </p>
 
-Each reference must point to an earlier line on the same path.
+Place labels and references after the equation, as in `$p$ <pos> @disj`. Each reference must point to an earlier line on the same path.
 
 ## Options
 

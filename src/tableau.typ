@@ -1,5 +1,5 @@
 #import "@preview/tdtr:0.6.1": tidy-tree-graph, tidy-tree-draws
-#import "parse.typ": parse-node
+#import "parse.typ": parse-node, root-body
 #import "layout.typ": layout-node
 
 /// Draw a semantic tableau from nested bullet lists.
@@ -20,9 +20,11 @@
   stroke: auto,
   open: sym.circle.small,
   closed: sym.times,
-) = context {
-  let muted = if type(text.fill) == color { text.fill.transparentize(45%) } else { text.fill }
-  let edge-stroke = if stroke == auto { 0.5pt + text.fill } else { stroke }
+) = {
+  let muted(body) = context {
+    let fill = if type(text.fill) == color { text.fill.transparentize(45%) } else { text.fill }
+    text(fill: fill, body)
+  }
   let render-mark(val) = if type(val) == symbol { math.equation(val) } else { [#val] }
 
   // Line numbers must be unique across the tree. Each subtree gets its own
@@ -51,7 +53,7 @@
           assert(step.name not in path, message: "Duplicate label: " + step.name)
           path.insert(step.name, step.number)
         }
-        num = text(fill: muted)[#key.]
+        num = muted[#key.]
       }
       rows.push((
         num,
@@ -59,7 +61,7 @@
         else if step.mark == "closed" { render-mark(closed) }
         else { step.formula },
         if step.world == none { [] } else { [(#math.equation(step.world))] },
-        if note.len() == 0 { [] } else { text(fill: muted)[(#note.join([,]))] },
+        if note.len() == 0 { [] } else { muted[(#note.join([,]))] },
       ))
     }
     let out = if rows.len() == 0 { [] } else { layout-node(rows) }
@@ -71,9 +73,10 @@
     (state, out)
   }
 
-  let (_, tree) = walk(body, (numbered: none, used: (:)), (:))
-  tidy-tree-graph(
-    tree,
+  let (_, tree) = walk(root-body(body), (numbered: none, used: (:)), (:))
+  // tdtr expects a sequence of list items, even for a single root.
+  context tidy-tree-graph(
+    [] + list.item(tree),
     text-size: 1em,
     node-stroke: none,
     node-inset: 0.3em,
@@ -81,7 +84,7 @@
     compact: compact,
     draw-edge: (
       tidy-tree-draws.south-north-draw-edge,
-      (snap-to: (none, none), marks: "-", stroke: edge-stroke),
+      (snap-to: (none, none), marks: "-", stroke: if stroke == auto { 0.5pt + text.fill } else { stroke }),
     ),
   )
 }

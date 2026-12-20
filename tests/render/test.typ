@@ -42,3 +42,21 @@
       - 3. $q$ (w)(1) #closed (1,3)
   ]
 ]
+
+#pagebreak()
+
+// 5. Wide formulas and unequal subtrees. Lines 5 and 6 are introduced together.
+#tableau[
+  - 1. $(p and q) or (r or (s and t))$
+    2. $not p$
+    3. $not r$
+    4. $not t$
+    - 5. $p and q$ (1)
+      7. $p$ (5)
+      8. $q$ (5) #closed (2,7)
+    - 6. $r or (s and t)$ (1)
+      - 9. $r$ (6) #closed (3,9)
+      - 10. $s and t$ (6)
+        11. $s$ (10)
+        12. $t$ (10) #closed (4,12)
+]

@@ -22,18 +22,14 @@
 #let parse-equation(row, name: none) = {
   let formula = []
   let location = none
-  let refs = ()
   for token in row {
     if token.func() == metadata and type(token.value) == dictionary and "tableau-world" in token.value {
       assert(location == none, message: "Only one world is allowed per formula.")
       location = token.value.tableau-world
     } else if token.func() == raw and token.lang == "typc" and token.text.match(regex("^<[^<>]+>$")) != none {
-      // An inline #<label> in a multi-line equation.
-      name = token.text.slice(1, -1)
+      panic("Place the line label after the equation, e.g. $p$ <premise>.")
     } else if content-parts(token).any(it => it.func() == ref) {
-      for it in content-parts(token) {
-        if it.func() == ref { refs.push(str(it.target)) }
-      }
+      panic("Place line references after the equation, e.g. $q$ @premise.")
     } else {
       formula += token
     }
@@ -41,7 +37,7 @@
   let tokens = content-parts(formula).filter(it => it != [ ])
   if tokens.len() == 0 { return none }
   let mark = if tokens.len() == 1 { mark-kind(tokens.first()) }
-  (formula: math.equation(formula), mark: mark, number: none, name: name, world: location, refs: refs)
+  (formula: math.equation(formula), mark: mark, number: none, name: name, world: location, refs: ())
 }
 
 // Split adjacent bracket groups and isolate parens surrounding math worlds,
@@ -61,6 +57,17 @@
   tokens
 }
 
+// Only a single bullet can be passed to tdtr as the root. Any other
+// top-level content would be ignored by its list traversal.
+#let root-body(body) = {
+  let roots = content-parts(body).filter(x => x != [ ])
+  assert(
+    roots.len() == 1 and roots.first().func() == list.item,
+    message: "Start the tableau with exactly one root bullet (-).",
+  )
+  roots.first().body
+}
+
 // Parse one node at a time. Leave subtrees intact until their parent has
 // established the lines that descendants can cite.
 #let parse-node(body) = {
@@ -72,6 +79,8 @@
     let x = tokens.at(i)
     if x.func() == list.item {
       children.push(x.body)
+    } else if children.len() > 0 {
+      panic("Place all formulas and annotations before the child branches.")
     } else if x.func() == enum.item {
       let (lines, nested) = parse-node(x.body)
       assert(x.number != none and x.number > 0, message: "Use an explicit positive line number.")
@@ -108,6 +117,12 @@
       }
     }
     i += 1
+  }
+  let marks = steps.filter(step => step.mark != none)
+  assert(marks.len() <= 1, message: "A branch can have only one marker.")
+  if marks.len() == 1 {
+    assert(steps.last().mark != none, message: "The branch marker must be the last step.")
+    assert(children.len() == 0, message: "A marked branch cannot have children.")
   }
   (steps, children)
 }

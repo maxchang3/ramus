@@ -4,13 +4,12 @@
 // Unnumbered multi-line formulas and math marks
 #{
   let (steps, children) = parse-node[
-    $ p or q \ not p \ closed $
+    $ p or q \ not p $
     - $ p \ open $
   ]
-  assert.eq(steps.len(), 3)
+  assert.eq(steps.len(), 2)
   assert.eq(steps.at(0).mark, none)
   assert.eq(steps.at(1).mark, none)
-  assert.eq(steps.at(2).mark, "closed")
   assert.eq(children.len(), 1)
   let (csteps, _) = parse-node(children.at(0))
   assert.eq(csteps.len(), 2)
