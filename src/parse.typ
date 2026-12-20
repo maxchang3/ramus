@@ -1,6 +1,12 @@
 /// Annotates a formula with a world inside math, e.g. $p world(w_1)$.
 /// Integer arguments are shorthand for a subscript on w.
-#let world(w) = metadata((tableau-world: if type(w) == int { $w_#w$ } else { [#w] }))
+#let world(w) = metadata((
+  tableau-world: if type(w) == int or (type(w) == content and w.func() == text and w.text.match(regex("^[0-9]+$")) != none) {
+    $w_#w$
+  } else {
+    [#w]
+  },
+))
 
 #let content-parts(x) = if x.func() == [].func() { x.children } else { (x,) }
 
