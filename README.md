@@ -18,7 +18,7 @@ Typeset semantic tableaux (truth trees, tree proofs) in Typst with nested lists.
   <img src="assets/basic.svg" alt="The p branch closes and the q branch stays open.">
 </p>
 
-Start with one root bullet. Write all formulas for a node before its chil bullets. Separate steps with a math line break or separate equations.
+Start with one root bullet. Write all formulas for a node before its child bullets. Separate steps with a math line break or separate equations.
 
 A leaf can end with one marker, either `open` or `closed` in math, or `#open` or `#closed` in markup. A closure can cite the lines that contradict each other.
 
