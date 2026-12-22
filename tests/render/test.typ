@@ -1,4 +1,4 @@
-#import "/src/lib.typ": tableau, world, open, closed
+#import "/src/lib.typ": closed, open, tableau, world
 #set page(width: auto, height: auto, margin: 10pt)
 
 // 1. Unnumbered multi-line formulas with math marks
@@ -88,23 +88,29 @@
 
 // 7. Tall sibling next to a deeper branching subtree (compact contour stress test)
 #tableau[
-  - 1. $(a and b and c and d and e) or ((p or q) and (r or s))$
+  - 1. $((((e and d) and c) and b) and a) or ((p or q) and (q -> (r or s)))$
     2. $not e$
     3. $not p$
-    4. $not q$
-    - 5. $a and b and c and d and e$ (1)
-      7. $a$ (5)
-      8. $b$ (5)
-      9. $c$ (5)
-      10. $d$ (5)
-      11. $e$ (5) #closed (2,11)
-    - 6. $(p or q) and (r or s)$ (1)
-      12. $p or q$ (6)
-      13. $r or s$ (6)
-      - 14. $p$ (12) #closed (3,14)
-      - 15. $q$ (12)
-        - 16. $r$ (13) #closed (4,15)
-        - 17. $s$ (13) #closed (4,15)
+    4. $not r$
+    5. $not s$
+    - 6. $(((e and d) and c) and b) and a$ (1)
+      8. $((e and d) and c) and b$ (6)
+      9. $a$ (6)
+      10. $(e and d) and c$ (8)
+      11. $b$ (8)
+      12. $e and d$ (10)
+      13. $c$ (10)
+      14. $e$ (12)
+      15. $d$ (12) #closed (14,2)
+    - 7. $(p or q) and (q -> (r or s))$ (1)
+      16. $p or q$ (7)
+      17. $q -> (r or s)$ (7)
+      - 18. $p$ (16) #closed (18,3)
+      - 19. $q$ (16)
+        - 20. $not q$ (17) #closed (20,19)
+        - 21. $r or s$ (17)
+          - 22. $r$ (21) #closed (22,4)
+          - 23. $s$ (21) #closed (23,5)
 ]
 
 #pagebreak()
@@ -116,57 +122,62 @@
     3. $not forall x (F x -> H x)$ (1)
     4. $forall x (F x -> G x)$ (2)
     5. $forall x (G x -> H x)$ (2)
-    6. $exists x not (F x -> H x)$ (3)
-    7. $not (F a -> H a)$ (6)
-    8. $F a$ (7)
-    9. $not H a$ (7)
+    6. $not (F a -> H a)$ (3)
+    7. $F a$ (6)
+    8. $not H a$ (6)
+    9. $G a -> H a$ (5)
     10. $F a -> G a$ (4)
-    - 11. $not F a$ (10) #closed (8,11)
+    - 11. $not F a$ (10) #closed (11,7)
     - 12. $G a$ (10)
-      13. $G a -> H a$ (5)
-      - 14. $not G a$ (13) #closed (12,14)
-      - 15. $H a$ (13) #closed (9,15)
+      - 13. $not G a$ (9) #closed (13,12)
+      - 14. $H a$ (9) #closed (14,8)
 ]
-
 #pagebreak()
 
-// 9. Narrow root, 3-way asymmetric branching, and unary child chain
+// 9. 3-way asymmetric branching and unary child chain
 #tableau[
-  - 1. $p or q or r$
-    - 2. $(p and (s -> t)) and (u <-> v)$ (1)
-      - 5. $p and (s -> t)$ (2)
-        6. $u <-> v$ (2)
-        - 7. $p$ (5) #open
+  - 1. $(p and (s and t)) or q or ((r and w) or (x and y and z))$
+    - 2. $p and (s and t)$ (1)
+      - 5. $p$ (2)
+        6. $s and t$ (2)
+        - 7. $s$ (6)
+          8. $t$ (6) #open
     - 3. $q$ (1) #open
     - 4. $(r and w) or (x and y and z)$ (1)
-      - 8. $r and w$ (4)
-        10. $r$ (8)
-        11. $w$ (8) #open
-      - 9. $x and y and z$ (4)
-        12. $x$ (9)
-        13. $y$ (9)
-        14. $z$ (9) #open
+      - 9. $r and w$ (4)
+        11. $r$ (9)
+        12. $w$ (9) #open
+      - 10. $x and y and z$ (4)
+        13. $x$ (10)
+        14. $y$ (10)
+        15. $z$ (10) #open
 ]
 
 #pagebreak()
 
 // 10. Non-compact mode on asymmetric tree (full bounding-box separation)
 #tableau(compact: false)[
-  - 1. $(a and b and c and d and e) or ((p or q) and (r or s))$
+  - 1. $((((e and d) and c) and b) and a) or ((p or q) and (q -> (r or s)))$
     2. $not e$
     3. $not p$
-    4. $not q$
-    - 5. $a and b and c and d and e$ (1)
-      7. $a$ (5)
-      8. $b$ (5)
-      9. $c$ (5)
-      10. $d$ (5)
-      11. $e$ (5) #closed (2,11)
-    - 6. $(p or q) and (r or s)$ (1)
-      12. $p or q$ (6)
-      13. $r or s$ (6)
-      - 14. $p$ (12) #closed (3,14)
-      - 15. $q$ (12)
-        - 16. $r$ (13) #closed (4,15)
-        - 17. $s$ (13) #closed (4,15)
+    4. $not r$
+    5. $not s$
+    - 6. $(((e and d) and c) and b) and a$ (1)
+      8. $((e and d) and c) and b$ (6)
+      9. $a$ (6)
+      10. $(e and d) and c$ (8)
+      11. $b$ (8)
+      12. $e and d$ (10)
+      13. $c$ (10)
+      14. $e$ (12)
+      15. $d$ (12) #closed (14,2)
+    - 7. $(p or q) and (q -> (r or s))$ (1)
+      16. $p or q$ (7)
+      17. $q -> (r or s)$ (7)
+      - 18. $p$ (16) #closed (18,3)
+      - 19. $q$ (16)
+        - 20. $not q$ (17) #closed (20,19)
+        - 21. $r or s$ (17)
+          - 22. $r$ (21) #closed (22,4)
+          - 23. $s$ (21) #closed (23,5)
 ]
