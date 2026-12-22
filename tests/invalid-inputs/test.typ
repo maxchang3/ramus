@@ -6,15 +6,24 @@
   assert(error.contains(message), message: error)
 }
 
-#reject("one root bullet")[]
-#reject("one root bullet")[$p$]
-#reject("one root bullet")[
+#reject("root bullet")[$p$]
+#reject("single root bullet")[
   1. $p and q$
   - 2. $p$ (1)
 ]
-#reject("one root bullet")[
+#reject("single root bullet")[
   - $p$
   - $q$
+]
+
+#reject("Wrap formulas in $...$")[
+  - hello
+]
+#reject("Place annotations")[
+  - (1)
+]
+#reject("Unexpected content in tableau")[
+  - $p$ hello
 ]
 
 #reject("before the child branches")[

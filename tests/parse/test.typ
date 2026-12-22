@@ -1,5 +1,5 @@
-#import "/src/parse.typ": parse-node, world
-#import "/src/lib.typ": open, closed
+#import "/src/parse.typ": parse-node, root-body, world
+#import "/src/lib.typ": tableau, open, closed
 
 // Unnumbered multi-line formulas and math marks
 #{
@@ -56,4 +56,19 @@
   assert.eq(steps.at(4).refs, ("3",))
   assert.eq(steps.at(5).world, $w_2$.body)
   assert.eq(steps.at(5).refs, ("4",))
+}
+
+// Empty tableau and blank lines (parbreak) inside a tableau
+#{
+  assert.eq(root-body([]), none)
+  assert.eq(root-body([ ]), none)
+  assert.eq(tableau([]), [])
+  let (steps, children) = parse-node(root-body[
+    - $p or q$
+
+      - $p$
+      - $q$
+  ])
+  assert.eq(steps.len(), 1)
+  assert.eq(children.len(), 2)
 }
